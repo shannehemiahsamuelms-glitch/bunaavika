@@ -1,0 +1,154 @@
+/* Bunaavika Design System - CSS Variables */
+/* Traditional roots, modern experience */
+
+:root {
+  /* ===== COLOR PALETTE ===== */
+  
+  /* Primary - Deep Charcoal (Snitch-like sophistication) */
+  --color-primary: #0f0f0f;
+  --color-primary-light: #1a1a1a;
+  --color-primary-lighter: #2d2d2d;
+  
+  /* Accent - Heritage Gold (Traditional warmth) */
+  --color-accent: #c5963a;
+  --color-accent-light: #d4a84a;
+  --color-accent-lighter: #e2ba6b;
+  --color-accent-muted: #9d7a2e;
+  
+  /* Traditional Accents */
+  --color-sindoor: #e83e3e;        /* Vermillion - auspicious */
+  --color-mehendi: #4a7c2e;        /* Henna green - celebration */
+  --color-indigo: #2d3a8c;         /* Indigo - traditional dye */
+  --color-turmeric: #f4a261;       /* Haldi - warmth */
+  --color-marigold: #ff8c00;       /* Genda - festive */
+  
+  /* Neutral - Warm Grays (Not cold) */
+  --color-white: #fefefe;
+  --color-cream: #fdf8f3;
+  --color-cream-light: #faf5ef;
+  --color-gray-50: #faf9f7;
+  --color-gray-100: #f3f1ed;
+  --color-gray-200: #e8e4de;
+  --color-gray-300: #d4cfc7;
+  --color-gray-400: #b8b0a4;
+  --color-gray-500: #968e82;
+  --color-gray-600: #7a7266;
+  --color-gray-700: #5d564c;
+  --color-gray-800: #423d35;
+  --color-gray-900: #2a2620;
+  
+  /* Status - Traditional meanings */
+  --color-success: #2d7d32;        /* Green - prosperity */
+  --color-warning: #c5963a;        /* Gold - attention */
+  --color-error: #c62828;          /* Red - urgency (not danger) */
+  --color-info: #2d3a8c;           /* Indigo - knowledge */
+  
+  /* ===== TYPOGRAPHY ===== */
+  --font-display: "Playfair Display", "Noto Serif Devanagari", serif;
+  --font-heading: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", "Noto Sans Devanagari", system-ui, sans-serif;
+  --font-ui: "Space Grotesk", "Inter", system-ui, sans-serif;
+  
+  /* Scale */
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 1.875rem;  /* 30px */
+  --text-4xl: 2.25rem;   /* 36px */
+  --text-5xl: 3rem;      /* 48px */
+  --text-6xl: 3.75rem;   /* 60px */
+  
+  /* ===== SPACING (8px base for traditional harmony) ===== */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --space-24: 6rem;     /* 96px */
+  
+  /* ===== BORDER RADIUS ===== */
+  --radius-none: 0;
+  --radius-sm: 0.25rem;   /* 4px */
+  --radius-md: 0.5rem;    /* 8px */
+  --radius-lg: 0.75rem;   /* 12px */
+  --radius-xl: 1rem;      /* 16px */
+  --radius-2xl: 1.5rem;   /* 24px */
+  --radius-full: 9999px;
+  
+  /* ===== SHADOWS (Subtle, paper-like) ===== */
+  --shadow-xs: 0 1px 2px rgba(15,15,15,0.05);
+  --shadow-sm: 0 1px 3px rgba(15,15,15,0.08);
+  --shadow-md: 0 4px 12px rgba(15,15,15,0.1);
+  --shadow-lg: 0 8px 24px rgba(15,15,15,0.12);
+  --shadow-xl: 0 16px 48px rgba(15,15,15,0.15);
+  --shadow-gold: 0 4px 20px rgba(197,150,58,0.3);
+  
+  /* ===== ANIMATION (Respectful, not flashy) ===== */
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 350ms;
+  --duration-drape: 600ms;  /* Special for drape animation */
+  
+  --ease-out: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  
+  /* ===== BREAKPOINTS ===== */
+  --bp-sm: 480px;   /* Small phones (budget devices) */
+  --bp-md: 640px;   /* Large phones */
+  --bp-lg: 768px;   /* Tablets */
+  --bp-xl: 1024px;  /* Laptops */
+  --bp-2xl: 1280px; /* Desktops */
+  --bp-3xl: 1536px; /* Large screens */
+  
+  /* ===== Z-INDEX ===== */
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-fixed: 300;
+  --z-modal-backdrop: 400;
+  --z-modal: 500;
+  --z-popover: 600;
+  --z-tooltip: 700;
+  --z-toast: 800;
+}
+
+/* ===== DARK MODE (Future) ===== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-primary: #fefefe;
+    --color-primary-light: #f3f1ed;
+    --color-primary-lighter: #e8e4de;
+    --color-white: #0f0f0f;
+    --color-cream: #1a1a1a;
+    --color-cream-light: #2d2d2d;
+    --color-gray-50: #2a2620;
+    --color-gray-100: #423d35;
+    --color-gray-200: #5d564c;
+    --color-gray-300: #7a7266;
+    --color-gray-400: #968e82;
+    --color-gray-500: #b8b0a4;
+    --color-gray-600: #d4cfc7;
+    --color-gray-700: #e8e4de;
+    --color-gray-800: #f3f1ed;
+    --color-gray-900: #faf9f7;
+  }
+}
+
+/* ===== REDUCED MOTION ===== */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+    --duration-drape: 0ms;
+  }
+}

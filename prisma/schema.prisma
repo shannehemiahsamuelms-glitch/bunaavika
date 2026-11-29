@@ -1,0 +1,495 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+enum Role {
+  USER
+  ADMIN
+  CUSTOMER
+}
+
+enum CouponType {
+  PERCENTAGE
+  FIXED
+}
+
+enum SareeCategory {
+  BANARASI
+  CHANDERI
+  MAHESHWARI
+  COTTON
+  KANJIVARAM
+  TISSUE
+  ORGANZA
+  GEORGETTE
+  CREPE
+  LINEN
+  OTHER
+}
+
+enum FabricType {
+  BANARASI_SILK
+  CHANDERI_SILK
+  MAHESHWARI_COTTON
+  COTTON_SILK
+  KANJIVARAM_SILK
+  TISSUE_SILK
+  ORGANZA_SILK
+  GEORGETTE
+  CREPE_SILK
+  LINEN_SILK
+  PURE_COTTON
+  TUSSAR_SILK
+  MATKA_SILK
+  RAW_SILK
+  ART_SILK
+  OTHER
+}
+
+enum WeaveType {
+  BROCADE
+  HANDLOOM
+  POWERLOOM
+  HAND_WOVEN
+  JACQUARD
+  IKAT
+  BANDHANI
+  BLOCK_PRINT
+  SCREEN_PRINT
+  DIGITAL_PRINT
+  EMBROIDERY
+  ZARI
+  OTHER
+}
+
+enum Occasion {
+  BRIDAL
+  WEDDING_GUEST
+  RECEPTION
+  MEHENDI
+  SANGEET
+  Haldi
+  FESTIVAL
+  PUJA
+  OFFICE
+  CASUAL
+  GIFT
+  PARTY
+  ENGAGEMENT
+  ANNIVERSARY
+  OTHER
+}
+
+enum ImageType {
+  PRODUCT
+  DRAPE
+  DETAIL
+  BLOUSE
+  WEAVER
+  LIFESTYLE
+  SIZE_GUIDE
+  OTHER
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  RETURNED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum PaymentMethodType {
+  RAZORPAY
+  STRIPE
+  UPI
+  COD
+  NET_BANKING
+  CARD
+  WALLET
+}
+
+model User {
+  id            String    @id @default(cuid())
+  email         String    @unique
+  name          String?
+  passwordHash  String?
+  role          Role      @default(USER)
+  emailVerified DateTime?
+  image         String?
+  language      String    @default("en")
+  currency      String    @default("INR")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  addresses     Address[]
+  orders        Order[]
+  cartItems     CartItem[]
+  wishlistItems WishlistItem[]
+  reviews       Review[]
+  coupons       CouponUsage[]
+  notifications Notification[]
+  sessions      Session[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Address {
+  id           String   @id @default(cuid())
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name         String
+  phone        String
+  addressLine1 String
+  addressLine2 String?
+  city         String
+  state        String
+  postalCode   String
+  country      String   @default("India")
+  isDefault    Boolean  @default(false)
+  type         String   @default("HOME")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  shippingOrders Order[] @relation("OrderShippingAddress")
+  billingOrders  Order[] @relation("OrderBillingAddress")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  icon        String?
+  displayOrder Int      @default(0)
+  isActive    Boolean   @default(true)
+  parentId    String?
+  parent      Category? @relation("CategoryHierarchy", fields: [parentId], references: [id])
+  children    Category[] @relation("CategoryHierarchy")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  sarees      Saree[]
+}
+
+model Collection {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  description String?
+  image       String?
+  isFeatured  Boolean  @default(false)
+  isActive    Boolean  @default(true)
+  startDate   DateTime?
+  endDate     DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sarees      Saree[]
+}
+
+model Weaver {
+  id          String   @id @default(cuid())
+  name        String
+  slug        String   @unique
+  bio         String?
+  image       String?
+  region      String?
+  specialties String   @default("[]")
+  experience  Int?
+  awards      String   @default("[]")
+  isActive    Boolean  @default(true)
+  isVerified  Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  sarees      Saree[]
+}
+
+model Saree {
+  id                  String       @id @default(cuid())
+  name                String
+  slug                String       @unique
+  description         String
+  shortDescription    String?
+  basePrice           Int          // stored in paise (cents)
+  compareAtPrice      Int?         // stored in paise
+  costPrice           Int?         // stored in paise
+  sku                 String       @unique
+  barcode             String?      @unique
+  fabric              FabricType
+  weaveType           WeaveType
+  sareeCategory       SareeCategory
+  occasion            String       @default("[]") // JSON array
+  region              String?
+  weaverId            String?
+  weaver              Weaver?      @relation(fields: [weaverId], references: [id])
+  length              Float
+  width               Float
+  weight              Int?
+  blousePiece         Boolean      @default(true)
+  blouseLength        Float?
+  hasFallPico         Boolean      @default(false)
+  fallPicoPrice       Int?         // stored in paise
+  careInstructions    String       @default("[]") // JSON array
+  authenticityCert    Boolean      @default(false)
+  weaverStory         String?
+  giTag               String?
+  trackInventory      Boolean      @default(true)
+  isActive            Boolean      @default(true)
+  isFeatured          Boolean      @default(false)
+  isNewArrival        Boolean      @default(false)
+  isBestseller        Boolean      @default(false)
+  lowStockThreshold   Int          @default(5)
+  metaTitle           String?
+  metaDescription     String?
+  metaKeywords        String       @default("[]") // JSON array
+  categoryId          String?
+  category            Category?    @relation(fields: [categoryId], references: [id])
+  collectionId        String?
+  collection          Collection?  @relation(fields: [collectionId], references: [id])
+  createdAt           DateTime     @default(now())
+  updatedAt           DateTime     @updatedAt
+
+  variants            SareeVariant[]
+  images              SareeImage[]
+  orderItems          OrderItem[] @relation("SareeOrderItems")
+  cartItems           CartItem[]
+  wishlistItems       WishlistItem[]
+  reviews             Review[]
+}
+
+model SareeVariant {
+  id                String       @id @default(cuid())
+  sareeId           String
+  saree             Saree        @relation(fields: [sareeId], references: [id], onDelete: Cascade)
+  color             String
+  colorHex          String?
+  colorImage        String?
+  sku               String       @unique
+  barcode           String?      @unique
+  price             Int          // stored in paise
+  stock             Int          @default(0)
+  lowStockThreshold Int          @default(5)
+  isActive          Boolean      @default(true)
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+
+  images            SareeImage[]
+  orderItems        OrderItem[]
+  cartItems         CartItem[]
+  wishlistItems     WishlistItem[]
+}
+
+model SareeImage {
+  id        String     @id @default(cuid())
+  sareeId   String
+  saree     Saree      @relation(fields: [sareeId], references: [id], onDelete: Cascade)
+  variantId String?
+  variant   SareeVariant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  url       String
+  alt       String?
+  type      ImageType  @default(PRODUCT)
+  position  Int        @default(0)
+  isPrimary Boolean    @default(false)
+  createdAt DateTime   @default(now())
+}
+
+model Order {
+  id              String        @id @default(cuid())
+  orderNumber     String        @unique
+  userId          String
+  user            User          @relation(fields: [userId], references: [id])
+  status          OrderStatus   @default(PENDING)
+  subtotal        Int           // stored in paise
+  taxAmount       Int           // stored in paise
+  shippingAmount  Int           // stored in paise
+  discountAmount  Int           @default(0) // stored in paise
+  totalAmount     Int           // stored in paise
+  currency        String        @default("INR")
+  shippingAddressId String?
+  shippingAddress Address?      @relation("OrderShippingAddress", fields: [shippingAddressId], references: [id])
+  billingAddressId String?
+  billingAddress  Address?      @relation("OrderBillingAddress", fields: [billingAddressId], references: [id])
+  notes           String?
+  couponCode      String?
+  couponId        String?
+  coupon          Coupon?       @relation(fields: [couponId], references: [id])
+  placedAt        DateTime      @default(now())
+  confirmedAt     DateTime?
+  shippedAt       DateTime?
+  deliveredAt     DateTime?
+  cancelledAt     DateTime?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  items           OrderItem[]
+  payments        Payment[]
+  statusHistory   OrderStatusHistory[]
+  couponUsages    CouponUsage[]
+}
+
+model OrderItem {
+  id            String       @id @default(cuid())
+  orderId       String
+  order         Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  sareeId       String
+  saree         Saree        @relation("SareeOrderItems", fields: [sareeId], references: [id])
+  variantId     String
+  variant       SareeVariant @relation(fields: [variantId], references: [id])
+  quantity      Int
+  unitPrice     Int          // stored in paise
+  totalPrice    Int          // stored in paise
+  createdAt     DateTime     @default(now())
+}
+
+model OrderStatusHistory {
+  id        String      @id @default(cuid())
+  orderId   String
+  order     Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  status    OrderStatus
+  note      String?
+  createdAt DateTime    @default(now())
+}
+
+model Payment {
+  id              String           @id @default(cuid())
+  orderId         String
+  order           Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  amount          Int              // stored in paise
+  currency        String           @default("INR")
+  method          PaymentMethodType
+  status          PaymentStatus    @default(PENDING)
+  transactionId   String?          @unique
+  gatewayResponse String?
+  paidAt          DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+}
+
+model CartItem {
+  id        String        @id @default(cuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sareeId   String
+  saree     Saree         @relation(fields: [sareeId], references: [id])
+  variantId String
+  variant   SareeVariant  @relation(fields: [variantId], references: [id])
+  quantity  Int           @default(1)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@unique([userId, variantId])
+}
+
+model WishlistItem {
+  id        String        @id @default(cuid())
+  userId    String
+  user      User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sareeId   String
+  saree     Saree         @relation(fields: [sareeId], references: [id])
+  variantId String
+  variant   SareeVariant  @relation(fields: [variantId], references: [id])
+  createdAt DateTime      @default(now())
+
+  @@unique([userId, variantId])
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sareeId   String
+  saree     Saree    @relation(fields: [sareeId], references: [id], onDelete: Cascade)
+  rating    Int
+  title     String?
+  content   String?
+  images    String   @default("[]") // JSON array
+  isVerifiedPurchase Boolean @default(false)
+  isApproved Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, sareeId])
+}
+
+model Coupon {
+  id              String       @id @default(cuid())
+  code            String       @unique
+  name            String
+  description     String?
+  type            CouponType
+  value           Int          // stored in paise (for FIXED) or basis points (for PERCENTAGE)
+  minOrderAmount  Int?         // stored in paise
+  maxDiscount     Int?         // stored in paise
+  usageLimit      Int?
+  usageCount      Int          @default(0)
+  userUsageLimit  Int          @default(1)
+  startsAt        DateTime?
+  expiresAt       DateTime?
+  isActive        Boolean      @default(true)
+  applicableCategories String   @default("[]") // JSON array
+  applicableCollections String   @default("[]") // JSON array
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+
+  usages          CouponUsage[]
+  orders          Order[]
+}
+
+model CouponUsage {
+  id        String   @id @default(cuid())
+  couponId  String
+  coupon    Coupon   @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  orderId   String?
+  order     Order?   @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  type      String
+  title     String
+  message   String
+  data      String?
+  isRead    Boolean  @default(false)
+  readAt    DateTime?
+  createdAt DateTime @default(now())
+}
+
+model Setting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  type      String   @default("STRING")
+  group     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
