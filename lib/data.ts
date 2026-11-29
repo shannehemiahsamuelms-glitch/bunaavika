@@ -6,7 +6,7 @@ export const fromPaise = (paise: number | null | undefined): number => {
   return paise / 100
 }
 
-// Helper to parse JSON strings from SQLite
+// Helper to parse JSON strings stored in the database
 export const parseJson = <T>(jsonString: string | null | undefined, fallback: T): T => {
   if (!jsonString) return fallback
   try {

@@ -20,6 +20,14 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Database
+
+The app connects to Turso/libSQL through Prisma's libSQL adapter. Set one
+`DATABASE_URL` in Vercel and locally, using the Turso URL with its
+`authToken` query parameter. The runtime extracts the token before connecting.
+Prisma 6 schema validation and migration commands require a `file:` URL with
+this SQLite-compatible provider; use Turso's tooling for remote schema changes.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

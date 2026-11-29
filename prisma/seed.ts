@@ -1,11 +1,10 @@
 // Bunaavika Prisma Seed
 // Run with: pnpm db:seed
 
-import { PrismaClient, SareeCategory, FabricType, WeaveType, Occasion, ImageType, Role } from '@prisma/client'
+import { SareeCategory, FabricType, WeaveType, Occasion, ImageType, Role } from '@prisma/client'
+import prisma from '../lib/prisma'
 
-const prisma = new PrismaClient()
-
-// Helper to convert arrays to JSON strings for SQLite
+// Helper to convert arrays to JSON strings
 const toJson = (arr: any[]) => JSON.stringify(arr)
 // Helper to convert rupees to paise
 const toPaise = (rupees: number) => Math.round(rupees * 100)
